@@ -63,9 +63,9 @@ def T_from_psd(F: ArrayLike, psd: ArrayLike, method: str = "Planck") -> ArrayLik
     if method == "Planck":
         return h * F / (k * np.log(h * F / psd + 1.0))
     elif method == "Rayleigh-Jeans":
-        return psd / k
-    else:
         raise ValueError("Method should be Planck or Rayleigh-Jeans.")
+    else:
+        return psd / k
 
 
 def johnson_nyquist_psd(F: ArrayLike, T: ArrayLike) -> ArrayLike:
